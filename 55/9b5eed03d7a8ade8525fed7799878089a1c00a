@@ -1,0 +1,136 @@
+.gitignore
+  h_c24d027b38481a 1-44
+README.md
+  h_c24d027b38481a 1-86
+components.json
+  h_c24d027b38481a 1-21
+content/docs/components.mdx
+  h_c24d027b38481a 1-437
+content/docs/contribute.mdx
+  h_c24d027b38481a 1-106
+content/docs/index.mdx
+  h_c24d027b38481a 1-102
+content/docs/installation.mdx
+  h_c24d027b38481a 1-90
+content/docs/license.mdx
+  h_c24d027b38481a 1-18
+next.config.ts
+  h_c24d027b38481a 1-7
+package-lock.json
+  h_c24d027b38481a 1-6203
+package.json
+  h_c24d027b38481a 1-50
+postcss.config.mjs
+  h_c24d027b38481a 1-5
+src/app/(marketing)/docs/[[...slug]]/page.tsx
+  h_c24d027b38481a 1-139
+src/app/(marketing)/docs/layout.tsx
+  h_c24d027b38481a 1-23
+src/app/(marketing)/docs/not-found.tsx
+  h_c24d027b38481a 1-48
+src/app/(marketing)/layout.tsx
+  h_c24d027b38481a 1-11
+src/app/(marketing)/page.tsx
+  h_c24d027b38481a 1-60
+src/app/error.tsx
+  h_c24d027b38481a 1-66
+src/app/layout.tsx
+  h_c24d027b38481a 1-85
+src/app/not-found.tsx
+  h_c24d027b38481a 1-43
+src/components/app-sidebar.tsx
+  h_c24d027b38481a 1-43
+src/components/mdx/callout.tsx
+  h_c24d027b38481a 1-62
+src/components/mdx/code-block-wrapper.tsx
+  h_c24d027b38481a 1-56
+src/components/mdx/codeblock.tsx
+  h_c24d027b38481a 1-24
+src/components/mdx/component-source.tsx
+  h_c24d027b38481a 1-24
+src/components/mdx/components.tsx
+  h_c24d027b38481a 1-271
+src/components/mdx/copy-button.tsx
+  h_c24d027b38481a 1-40
+src/components/mdx/mdx-content-renderer.tsx
+  h_c24d027b38481a 1-18
+src/components/mdx/toc.tsx
+  h_c24d027b38481a 1-119
+src/components/mdx/zoomable-media.tsx
+  h_c24d027b38481a 1-88
+src/components/navbar/command-menu.tsx
+  h_c24d027b38481a 1-278
+src/components/navbar/index.tsx
+  h_c24d027b38481a 1-83
+src/components/navbar/mobile.tsx
+  h_c24d027b38481a 1-193
+src/components/providers/index.tsx
+  h_c24d027b38481a 1-14
+src/components/theme/provider.tsx
+  h_c24d027b38481a 1-11
+src/components/theme/toggler.tsx
+  h_c24d027b38481a 1-72
+src/components/ui/accordion.tsx
+  h_c24d027b38481a 1-66
+src/components/ui/alert.tsx
+  h_c24d027b38481a 1-66
+src/components/ui/breadcrumb.tsx
+  h_c24d027b38481a 1-109
+src/components/ui/button.tsx
+  h_c24d027b38481a 1-59
+src/components/ui/card.tsx
+  h_c24d027b38481a 1-92
+src/components/ui/collapsible.tsx
+  h_c24d027b38481a 1-33
+src/components/ui/command.tsx
+  h_c24d027b38481a 1-177
+src/components/ui/dialog.tsx
+  h_c24d027b38481a 1-135
+src/components/ui/files.tsx
+  h_c24d027b38481a 1-85
+src/components/ui/input.tsx
+  h_c24d027b38481a 1-21
+src/components/ui/separator.tsx
+  h_c24d027b38481a 1-28
+src/components/ui/sheet.tsx
+  h_c24d027b38481a 1-139
+src/components/ui/sidebar.tsx
+  h_c24d027b38481a 1-726
+src/components/ui/skeleton.tsx
+  h_c24d027b38481a 1-13
+src/components/ui/tabs.tsx
+  h_c24d027b38481a 1-66
+src/components/ui/tooltip.tsx
+  h_c24d027b38481a 1-61
+src/config/docs.config.ts
+  h_c24d027b38481a 1-35
+src/config/marketing.config.ts
+  h_c24d027b38481a 1-12
+src/config/site.config.ts
+  h_c24d027b38481a 1-29
+src/hooks/use-mobile.ts
+  h_c24d027b38481a 1-19
+src/hooks/use-mounted.tsx
+  h_c24d027b38481a 1-11
+src/lib/utils.ts
+  h_c24d027b38481a 1-10
+src/styles/globals.css
+  h_c24d027b38481a 1-317
+src/types/index.d.ts
+  h_c24d027b38481a 1-65
+tsconfig.json
+  h_c24d027b38481a 1-29
+velite.config.ts
+  h_c24d027b38481a 1-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "559b5eed03d7a8ade8525fed7799878089a1c00a",
+  "prompts": {},
+  "humans": {
+    "h_c24d027b38481a": {
+      "author": "Riccardo Ceccaroni <riccardo.ceccaroni.95@gmail.com>"
+    }
+  }
+}
