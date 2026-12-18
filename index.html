@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CSAMA 2027 - Biological Data Science Summer School. Coming soon.">
+    <meta name="theme-color" content="#1a81c2">
+    <title>CSAMA 2027 | Biological Data Science</title>
+
+    <style>
+    :root {
+        --primary: #1a81c2;
+        --secondary: #2a57a3;
+        --text: #333333;
+        --muted: #666666;
+        --background: #ffffff;
+        --light: #f8f9fa;
+        --border: #e4e4e4;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--background);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    }
+
+    .navbar {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 22px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .brand {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+    }
+
+    .nav-label {
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 70px 24px;
+        animation: appear 0.8s ease-out;
+    }
+
+    .eyebrow {
+        color: var(--secondary);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        margin-bottom: 24px;
+    }
+
+    h1 {
+        color: var(--primary);
+        font-size: clamp(3rem, 9vw, 6.5rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    h2 {
+        font-size: clamp(1.4rem, 4vw, 2.4rem);
+        font-weight: 400;
+        line-height: 1.4;
+        margin: 16px 0 0;
+    }
+
+    .separator {
+        width: 64px;
+        height: 3px;
+        background: var(--primary);
+        margin: 32px 0;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: #edf6fc;
+        color: var(--secondary);
+        border: 1px solid #d6e8f4;
+        border-radius: 4px;
+        padding: 12px 20px;
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: var(--primary);
+        animation: pulse 2.5s infinite;
+    }
+
+    .description {
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.8;
+        margin: 28px 0 0;
+        max-width: 540px;
+    }
+
+    footer {
+        background: var(--light);
+        border-top: 1px solid var(--border);
+        padding: 24px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    @keyframes appear {
+        from {
+        opacity: 0;
+        transform: translateY(10px);
+        }
+        to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+        box-shadow: 0 0 0 0 rgba(26,129,194,0);
+        }
+        50% {
+        box-shadow: 0 0 0 5px rgba(26,129,194,0.18);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .navbar {
+        padding: 18px 22px;
+        }
+
+        .brand {
+        font-size: 18px;
+        }
+
+        .nav-label {
+        font-size: 12px;
+        }
+
+        main {
+        padding: 48px 20px;
+        }
+
+        .status {
+        font-size: 10px;
+        padding: 12px 14px;
+        }
+
+        .description {
+        font-size: 15px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+        animation: none !important;
+        }
+    }
+    </style>
+</head>
+
+<body>
+    <header>
+    <div class="navbar">
+        <div class="brand">CSAMA 2027</div>
+        <div class="nav-label">Coming soon</div>
+    </div>
+    </header>
+
+    <main>
+
+    <h1>CSAMA 2027</h1>
+    <h2>Biological Data Science</h2>
+
+    <div class="separator"></div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        Website under construction
+    </div>
+
+    <p class="description">
+        We're preparing the next edition of CSAMA.<br>
+        More information will be available soon.
+    </p>
+    </main>
+
+    <footer>
+    CSAMA 2027 &middot; Biological Data Science
+    </footer>
+</body>
+</html>
