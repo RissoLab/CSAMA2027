@@ -1,0 +1,26 @@
+src/components/navbar/index.tsx
+  s_82eb4b3f1acc60::t_47c39f3a1004be 22-25,54,56,86,110,114,122,128-132,134
+  s_82eb4b3f1acc60::t_65b7d498828d3b 55,133
+  s_82eb4b3f1acc60::t_d37384775c88c0 3,19-21,26-32,36-39,49-53,57-58
+src/app/(marketing)/page.tsx
+  s_82eb4b3f1acc60::t_cc810145712d4d 101-103
+  s_82eb4b3f1acc60::t_751fc8c565c56f 104
+src/components/navbar/mobile.tsx
+  s_82eb4b3f1acc60::t_00e1d4bc786a87 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "50ee9ff6d2da6d6073dd68d734c501dd5e83e80f",
+  "prompts": {},
+  "sessions": {
+    "s_82eb4b3f1acc60": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7653e741ffegsA6ABwIlmMEmA",
+        "model": "nw-full"
+      },
+      "human_author": "Riccardo Ceccaroni <riccardo.ceccaroni.95@gmail.com>"
+    }
+  }
+}
