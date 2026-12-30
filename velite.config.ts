@@ -21,6 +21,7 @@ export const docs = defineCollection({
       slug: s.path(),
       title: s.string(),
       description: s.string(),
+      /** Unpublished pages are still built, but hidden from menu and sidebar. */
       published: s.boolean().default(false),
       date: s.coerce.date().default(new Date()),
       label: s.enum(["New", "Updated"]).optional(),
@@ -29,6 +30,29 @@ export const docs = defineCollection({
         content: s.toc(),
         visible: s.boolean().default(true),
       }),
+    })
+    .transform(computedFields),
+});
+
+// Conference / marketing sections, rendered by src/app/(marketing)/[...slug].
+// Each content/<section>/index.mdx becomes a top-level page (e.g. /programme);
+// extra files in the folder become subpages (e.g. /programme/foo). Like docs.
+export const pages = defineCollection({
+  name: "Pages",
+  pattern: ["**/*.mdx", "!docs/**/*.mdx"],
+  schema: s
+    .object({
+      slug: s.path(),
+      title: s.string(),
+      description: s.string(),
+      /** Unpublished pages are still built, but hidden from menu and sidebar. */
+      published: s.boolean().default(false),
+      toc: s.object({
+        content: s.toc(),
+        visible: s.boolean().default(true),
+      }),
+      date: s.coerce.date().default(new Date()),
+      body: s.mdx(),
     })
     .transform(computedFields),
 });
@@ -42,7 +66,7 @@ export default defineConfig({
     name: "[name]-[hash:6].[ext]",
     clean: true,
   },
-  collections: { docs },
+  collections: { docs, pages },
   mdx: {
     rehypePlugins: [
       rehypeSlug,

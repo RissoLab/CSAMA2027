@@ -15,6 +15,15 @@ export type SiteConfig = {
     github: string;
     x: string;
   }
+  sidebar: {
+    /**
+     * Master switch for the left sidebar.
+     * When `true` it is shown on any section that has subpages to display
+     * (docs, or a conference section with extra pages); when `false` it is
+     * never rendered.
+     */
+    enabled: boolean;
+  }
 }
 
 export type Theme = "light" | "dark";
@@ -27,12 +36,6 @@ export type NavItem = {
   external?: boolean;
   label?: string;
 }
-
-export type NavItemWithChildren = NavItem & {
-  items: NavItemWithChildren[];
-}
-
-export type SidebarItem = NavItemWithChildren & {};
 
 export interface UnistNode extends Node {
   type: string

@@ -20,7 +20,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { marketingConfig } from "@/config/marketing.config";
+import { visibleMenuItems } from "@/lib/sidebar";
 import { useThemeToggle } from "@/components/theme/toggler";
 
 function highlightFuseMatches(text: string, matches: readonly FuseResultMatch[] | undefined) {
@@ -88,9 +88,9 @@ export function CommandMenu({ ...props }: DialogProps) {
     threshold: 0.3,
   };
 
-  const fuseMarketing = new Fuse(marketingConfig.filter((navitem) => !navitem.external), fuseOptions);
+  const fuseMarketing = new Fuse(visibleMenuItems().filter((navitem) => !navitem.external), fuseOptions);
 
-  const docsWithHeadings = docs.map(doc => ({
+  const docsWithHeadings = docs.filter((doc) => doc.published).map(doc => ({
     title: doc.title,
     href: `/docs/${doc.slugAsParams}`,
     description: doc.description,
@@ -127,7 +127,7 @@ export function CommandMenu({ ...props }: DialogProps) {
       ...result.item,
       matches: result.matches,
     }))
-    : marketingConfig.filter((navitem) => !navitem.external).map(item => ({
+    : visibleMenuItems().filter((navitem) => !navitem.external).map(item => ({
       ...item,
       matches: undefined,
     }));

@@ -1,4 +1,3 @@
-import ThemeToggler from "@/components/theme/toggler";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookText, Github } from "lucide-react";
 import Link from "next/link";
@@ -6,7 +5,7 @@ import { siteConfig } from "@/config/site.config";
 
 export default function Home() {
   return (
-    <main className="w-full flex flex-col min-h-screen max-w-7xl mx-auto">
+    <main className="w-full flex-1 flex flex-col max-w-7xl mx-auto">
       <div className="flex-1 flex flex-col items-center mt-12 md:mt-24 lg:mt-32 gap-8 px-4">
         <div className="max-w-3xl text-center space-y-6">
           <h2 className="text-3xl sm:text-6xl tracking-tight font-bold bg-linear-to-br from-foreground to-muted-foreground bg-clip-text text-transparent py-2">
@@ -49,9 +48,6 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="absolute bottom-4 right-4">
-        <ThemeToggler />
-      </div>
       <footer className="py-4 md:py-8 text-sm text-center text-muted-foreground">
         <p>Created by <a href={siteConfig.creator.url} target="_blank" className="underline hover:no-underline">{siteConfig.creator.name}</a></p>
       </footer>

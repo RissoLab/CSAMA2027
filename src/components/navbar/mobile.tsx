@@ -12,23 +12,21 @@ import {
   GithubIcon,
   HamburgerIcon,
 } from "lucide-react";
-import { marketingConfig } from "@/config/marketing.config";
 import { siteConfig } from "@/config/site.config";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import ThemeToggler from "@/components/theme/toggler";
 import { Separator } from "@/components/ui/separator";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import type { SidebarItem } from "@/types";
-import { docsConfig } from "@/config/docs.config";
+import { sectionEntries, visibleMenuItems } from "@/lib/sidebar";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="block md:hidden size-8">
+      <SheetTrigger className="block xl:hidden size-8">
         <HamburgerIcon className="mx-1" />
       </SheetTrigger>
       <SheetContent side="left" className="overflow-y-scroll">
@@ -42,7 +40,7 @@ export default function MobileNav() {
           </SheetTitle>
         </SheetHeader>
         <div className="flex flex-col">
-          {marketingConfig.map((item) => (
+          {visibleMenuItems().map((item) => (
             <NavItemComponent
               key={item.title}
               title={item.title}
@@ -53,8 +51,13 @@ export default function MobileNav() {
         </div>
         <Separator className="my-2" />
         <div className="flex flex-col">
-          {docsConfig.map((item) => (
-            <MobileSidebarItem key={item.title} item={item} setOpen={setOpen} />
+          {sectionEntries("docs").map((item) => (
+            <NavItemComponent
+              key={item.href}
+              title={item.title}
+              href={item.href}
+              setOpen={setOpen}
+            />
           ))}
         </div>
         <Separator className="my-2" />
@@ -114,80 +117,5 @@ const NavItemComponent = ({
         {title}
       </span>
     </Link>
-  );
-};
-
-const MobileSidebarItem = ({
-  item,
-  setOpen,
-}: {
-  item: SidebarItem;
-  setOpen: (open: boolean) => void;
-}) => {
-  const pathname = usePathname();
-  const external = item.href && item.external ? true : false;
-  const isActive = pathname === item.href;
-
-  const activeClass = isActive ? "text-foreground" : "text-muted-foreground";
-  const renderContent = () => {
-    return external ? (
-      <a
-        href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 w-full"
-        onClick={() => setOpen(false)}
-      >
-        {item.icon && <item.icon size={16} strokeWidth={1.4} />}
-        {item.title}
-      </a>
-    ) : item.href ? (
-      <Link
-        href={item.href}
-        className="flex items-center gap-2 w-full"
-        onClick={() => setOpen(false)}
-      >
-        {item.icon && <item.icon size={16} strokeWidth={1.4} />}
-        {item.title}
-      </Link>
-    ) : (
-      <div className="flex items-center gap-2 w-full">
-        {item.icon && <item.icon size={16} strokeWidth={1.4} />}
-        <span>{item.title}</span>
-      </div>
-    );
-  };
-
-  if (item.items && item.items.length > 0) {
-    return (
-      <div className="w-full flex flex-col">
-        <h1
-          className={cn(
-            buttonVariants({ variant: "ghost" }),
-            "p-0 justify-between gap-2 w-full rounded-lg bg-transparent hover:bg-transparent",
-            activeClass
-          )}
-        >
-          {item.title}
-        </h1>
-        <div className="flex flex-col pl-2">
-          {item.items.map((i) => (
-            <MobileSidebarItem key={i.title} item={i} setOpen={setOpen} />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className={cn(
-        buttonVariants({ variant: "ghost" }),
-        "p-0 justify-between gap-2 w-full rounded-lg bg-transparent hover:bg-transparent",
-        activeClass
-      )}
-    >
-      {renderContent()}
-    </div>
   );
 };

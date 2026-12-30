@@ -1,9 +1,13 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Slot } from "@radix-ui/react-slot"
 import { VariantProps, cva } from "class-variance-authority"
 import { PanelLeftIcon } from "lucide-react"
+
+import type { SidebarEntry } from "@/lib/sidebar"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
@@ -698,7 +702,41 @@ function SidebarMenuSubButton({
   )
 }
 
+/**
+ * Left sidebar for a content section (docs or a conference section), listing
+ * its pages (index + subpages). The section's layout renders it only when the
+ * section has subpages (see shouldShowSidebar in @/lib/sidebar).
+ */
+function ContentSidebar({ items }: { items: SidebarEntry[] }) {
+  const pathname = usePathname()
+
+  return (
+    // The shadcn sidebar is `fixed inset-y-0`. Offset it below the sticky top
+    // menu bar (h-14 = 3.5rem) so it doesn't render underneath it.
+    <Sidebar style={{ top: "3.5rem", height: "calc(100svh - 3.5rem)" }}>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {items.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                  <SidebarMenuButton asChild isActive={item.href === pathname}>
+                    <Link href={item.href}>
+                      <span>{item.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+  )
+}
+
 export {
+  ContentSidebar,
   Sidebar,
   SidebarContent,
   SidebarFooter,

@@ -126,6 +126,15 @@
   }
 }
 
+/* The sidebar's in-flow "gap" is forced to 0: the panel itself is `fixed`
+   and slides over the 256px of space the marketing layout always reserves
+   (see src/app/(marketing)/layout.tsx). So opening/closing the sidebar never
+   moves the page content, never overlaps it, and every page — with or
+   without a sidebar — starts at the same position. */
+[data-slot="sidebar-gap"] {
+  width: 0;
+}
+
 @utility step {
   counter-increment: step;
 

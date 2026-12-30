@@ -67,7 +67,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // Keep the layout width constant when the scrollbar appears/disappears
+    // between long and short pages (otherwise the centered top menu shifts):
+    // - `scrollbar-gutter: stable` is the modern way (reserves the gutter);
+    // - `overflow-y: scroll` is the fallback for browsers without
+    //   scrollbar-gutter support (always renders the track; a no-op on
+    //   systems with overlay scrollbars).
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className="scrollbar-gutter-stable overflow-y-scroll"
+    >
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",

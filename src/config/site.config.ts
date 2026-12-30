@@ -1,7 +1,7 @@
 import { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
-  name: "MDX Template",
+  name: "CSAMA 2027",
   title: "Modern MDX Template with Next.js 15",
   description: "A sleek and modern template for building documentation and blogs with Next.js 15, MDX, Velite, Tailwind CSS V4, and Shadcn UI components",
   origin: "https://mdx4.rdsx.dev",
@@ -25,5 +25,10 @@ export const siteConfig: SiteConfig = {
   socials: {
     github: "https://github.com/rudrodip/mdx4",
     x: "https://x.com/rds_agi",
+  },
+  sidebar: {
+    // Master switch for the left sidebar (docs + conference sections).
+    // It is only rendered on sections that have subpages to show.
+    enabled: true,
   }
 }

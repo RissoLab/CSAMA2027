@@ -1,0 +1,150 @@
+---
+title: Installation
+description: Setup and environment installation guides.
+published: true
+toc:
+  visible: true
+date: 2026-12-30
+---
+
+This page contains important instructions that you should follow before arriving at the course.
+
+Due to the limited Internet connectivity at the course venue, it is necessary that you install all required software on your laptop before arriving. Because of the range of topics covered in the course you will need to download a large number of packages, so it is really helpful to do this in advance. To do so, please follow these steps.
+
+## R and RStudio setup
+
+1. Please install the current release version of R (version 4.6.0). For more instructions, please check [https://cran.r-project.org/](https://cran.r-project.org/)
+
+2. Please install and set up Git. Jenny Bryan has some excellent instructions available at [http://happygitwithr.com/install-git.html](http://happygitwithr.com/install-git.html)
+
+If you are using Windows we recommend Git-For-Windows [https://git-for-windows.github.io/](https://git-for-windows.github.io/) and if you are using a Mac our suggestion is Git-SCM [https://git-scm.com/downloads](https://git-scm.com/downloads)
+
+3. Install a recent version of RStudio. Instructions are available here: [https://posit.co/download/rstudio-desktop/](https://posit.co/download/rstudio-desktop/)
+
+4. **(a) ONLY FOR WINDOWS USERS:** Download and install Rtools, available from: [https://cran.r-project.org/bin/windows/Rtools/rtools45/rtools.html](https://cran.r-project.org/bin/windows/Rtools/rtools45/rtools.html) If you have RStudio open you should close RStudio and start it again after you have finished the installation. This allows the changes to take effect.
+
+   **(b) ONLY FOR LINUX USERS:** If you use Linux it is likely you will need to install some additional system libraries. An example installation of the required libraries for Ubuntu 22.04 can be found at [https://csama2026.bioconductor.eu/installation_script/linux_libraries.sh](https://csama2026.bioconductor.eu/installation_script/linux_libraries.sh) You may need to adjust this for your own Linux distribution. In our experience, it is best to move to the next step and return here only if needed.
+
+5. After installing all of the above, please open RStudio and copy the line below into your R prompt:
+
+```r
+source("https://raw.githubusercontent.com/RissoLab/CSAMA2026/refs/heads/main/installation_script/install_packages.R")
+```
+
+The script will check if you have the versions of R, Bioconductor and RStudio that are required for the course. The script will also install the R/Bioconductor packages needed for the course. The script might trigger a question about whether you would like to update old packages, please select the option to update “all”. It will also download several datasets used during the course, and may prompt you to create new folders. It is safe to use the default options here. This process may take a long time, but it is generally OK to leave it running after the installation has started. The list of packages may be updated nearer to the start date, so it is worth running this script several times in the build up to the course.
+
+## Docker setup
+
+To ensure smooth execution of some labs and avoid network overload at the venue, please complete the following steps before arriving:
+
+### 1. Install Docker
+
+If you haven’t done so already, install Docker on your machine: [https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)
+
+### 2. Download the required Docker images
+
+#### Metabolomics lab
+
+- Image: `rformassspectrometry/metabonaut:latest`
+- Pull the image on your terminal:
+
+```bash
+docker pull rformassspectrometry/metabonaut:latest
+```
+
+- Run the container with the following command:
+
+```bash
+docker run -e PASSWORD=bioc -p 8787:8787 rformassspectrometry/metabonaut:latest
+```
+
+Then open the following link in your browser: [https://localhost:8787](https://localhost:8787)
+
+- Username: rstudio
+- Password: bioc
+
+You can follow the pre-rendered version here: [Metabonaut](https://rformassspectrometry.github.io/Metabonaut/index.html)
+
+## Python setup
+
+### Option A — conda/mamba
+
+#### 1. Install Miniconda
+
+If you do not already have conda or mamba installed, download and install Miniconda for your platform: [https://docs.anaconda.com/miniconda/](https://docs.anaconda.com/miniconda/)
+
+Alternatively, you can install [Miniforge](https://github.com/conda-forge/miniforge), which includes `mamba` (a faster drop-in replacement for `conda`).
+
+On macOS with Homebrew, you can also run:
+
+```bash
+brew install --cask miniconda
+```
+
+or
+
+```bash
+brew install --cask miniforge
+```
+
+#### 2. Create the environment
+
+Open a **new** terminal and run:
+
+```bash
+conda create -n segtraq python=3.11
+conda activate segtraq
+pip install segtraq
+```
+
+If you installed Miniforge, you can use `mamba` in place of `conda` in the commands above.
+
+#### 3. Verify the setup in R
+
+Open RStudio and run:
+
+```r
+library(reticulate)
+use_condaenv("segtraq")
+import("segtraq")
+```
+
+If the last command runs without errors, you are all set.
+
+> **Note (Windows users):** if `use_condaenv("segtraq")` cannot find conda, you may need to specify the path to your conda binary before calling it:
+
+```r
+options(reticulate.conda_binary = "C:/Users/YOURUSERNAME/miniconda3/condabin/conda.bat")
+```
+
+Replace the path with your actual Miniconda installation location.
+
+### Option B — uv
+
+[uv](https://docs.astral.sh/uv/) is a fast Python package manager that does not require conda.
+
+#### 1. Install uv
+
+- macOS (Homebrew): `brew install uv`
+- Linux/macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- Windows: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+
+See [https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/) for more options.
+
+#### 2. Create the environment
+
+Navigate to a directory of your choice (e.g. a folder for the course materials) and run:
+
+```bash
+uv venv .venv --python 3.11
+source .venv/bin/activate
+uv pip install segtraq
+```
+
+## In case of errors
+
+If you encounter any errors, please pay close attention to the messages displayed, they may contain further instructions.
+
+For questions regarding software installation, please contact Ilaria Billato, Hugo Gruson or Daria Lazic.
+
+We also have a Zulip channel for the course [Zulip CSAMA 2026](https://csama2026.zulipchat.com/join/l2cuegnbhy4hv2vwclks7hgt/) where you can ask support questions and meet fellow course participants.
