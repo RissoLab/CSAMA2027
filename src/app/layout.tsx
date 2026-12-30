@@ -27,8 +27,11 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   creator: siteConfig.name,
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
     title: siteConfig.title,
@@ -69,15 +72,11 @@ export default function RootLayout({
   return (
     // Keep the layout width constant when the scrollbar appears/disappears
     // between long and short pages (otherwise the centered top menu shifts):
-    // - `scrollbar-gutter: stable` is the modern way (reserves the gutter);
-    // - `overflow-y: scroll` is the fallback for browsers without
-    //   scrollbar-gutter support (always renders the track; a no-op on
-    //   systems with overlay scrollbars).
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className="scrollbar-gutter-stable overflow-y-scroll"
-    >
+    // `scrollbar-gutter: stable` reserves the scrollbar's space on every
+    // page, painted with the page background (no visible track, no shift).
+    // Note: `overflow-y: scroll` is NOT used as a fallback — on systems with
+    // classic scrollbars it would always render a visible track on the right.
+    <html lang="en" suppressHydrationWarning className="scrollbar-gutter-stable scroll-smooth">
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",

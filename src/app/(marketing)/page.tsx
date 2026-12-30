@@ -1,58 +1,60 @@
+import { ChevronDown } from "lucide-react";
+
 const FACULTY = [
   {
     name: "Vince Carey",
     affiliation: "Harvard Medical School",
-    photo: "/images/faculty/carey.jpeg",
+    photo: "/images/faculty/carey.webp",
   },
   {
     name: "Helena Crowell",
     affiliation: "CNAG Barcelona",
-    photo: "/images/faculty/crowell.jpeg",
+    photo: "/images/faculty/crowell.webp",
   },
   {
     name: "Laurent Gatto",
     affiliation: "UC Louvain",
-    photo: "/images/faculty/gatto.jpg",
+    photo: "/images/faculty/gatto.webp",
   },
   {
     name: "Wolfgang Huber",
     affiliation: "EMBL",
-    photo: "/images/faculty/huber.jpg",
+    photo: "/images/faculty/huber.webp",
   },
   {
     name: "Katharina Imkeller",
     affiliation: "Goethe University, University Hospital Frankfurt",
-    photo: "/images/faculty/imkeller.jpg",
+    photo: "/images/faculty/imkeller.webp",
   },
   {
     name: "Johannes Rainer",
     affiliation: "Eurac Research",
-    photo: "/images/faculty/rainer.jpeg",
+    photo: "/images/faculty/rainer.webp",
   },
   {
     name: "Davide Risso",
     affiliation: "University of Padova",
-    photo: "/images/faculty/risso.jpeg",
+    photo: "/images/faculty/risso.webp",
   },
   {
     name: "Charlotte Soneson",
     affiliation: "Friedrich Miescher Institute for Biomedical Research",
-    photo: "/images/faculty/soneson.jpg",
+    photo: "/images/faculty/soneson.webp",
   },
   {
     name: "Ilaria Billato",
     affiliation: "University of Padova",
-    photo: "/images/faculty/billato.jpg",
+    photo: "/images/faculty/billato.webp",
   },
   {
     name: "Hugo Gruson",
     affiliation: "EMBL",
-    photo: "/images/faculty/gruson.jpg",
+    photo: "/images/faculty/gruson.webp",
   },
   {
     name: "Daria Lazic",
     affiliation: "EMBL",
-    photo: "/images/faculty/lazic.jpg",
+    photo: "/images/faculty/lazic.webp",
   },
 ];
 
@@ -60,33 +62,43 @@ const COLLABORATORS = [
   {
     name: "Bioconductor",
     url: "https://bioconductor.org/",
-    logo: "/images/bioconductor_logo_cmyk.jpg",
+    logo: "/images/bioconductor_logo_cmyk.webp",
   },
   {
     name: "Department of Statistical Sciences, University of Padova",
     url: "https://www.stat.unipd.it/en",
-    logo: "/images/stat_unipd_logo.jpg",
+    logo: "/images/stat_unipd_logo.webp",
   },
   {
     name: "University of Padova",
     url: "https://www.unipd.it/en",
-    logo: "/images/UNIPD_logo.png",
+    logo: "/images/UNIPD_logo.webp",
   },
   {
     name: "EMBL",
     url: "https://www.embl.org/",
-    logo: "/images/EMBL_logo.png",
+    logo: "/images/EMBL_logo.webp",
   },
 ];
 
 export default function Home() {
   return (
     <main className="w-full flex-1 flex flex-col">
-      {/* Hero: full-width banner with the 2026 home background image,
-          text centered on top (white, with a light overlay for readability). */}
-      <section className="relative h-[380px] w-full sm:h-[460px] lg:h-[520px] bg-[url(/images/home-banner.jpeg)] bg-cover bg-center">
+      {/* Hero: the full banner image, starting at the very top of the page.
+          From sm up it sits behind the glass header (which covers its top
+          7rem); below sm there is no header bar. Its height is locked to the
+          viewport: the bottom edge is always at the screen's bottom. On
+          resize the image is cropped (object-cover, centered) so its edges
+          always reach the top and bottom of the screen. sm:pt-28 keeps the
+          text centered in the part visible below the header. */}
+      <section className="relative w-full sm:-mt-28">
+        <img
+          src="/images/home-banner.webp"
+          alt=""
+          className="block h-svh w-full object-cover"
+        />
         <div className="absolute inset-0 bg-black/30" aria-hidden />
-        <div className="relative flex h-full flex-col items-center justify-center gap-4 px-4 text-center text-white">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 text-center text-white sm:pt-28">
           <div className="space-y-2">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
               CSAMA 2027
@@ -103,12 +115,21 @@ export default function Home() {
             24-29 May 2027
           </p>
         </div>
+        {/* Scroll indicator, anchored to the bottom center of the banner,
+            slowly bobbing up and down (slower than the default bounce) */}
+        <a
+          href="#overview"
+          aria-label="Vai a Overview"
+          className="absolute inset-x-0 bottom-4 z-10 flex justify-center text-white transition-opacity hover:opacity-70 animate-[bounce_2.5s_ease-in-out_infinite]"
+        >
+          <ChevronDown className="h-8 w-8" />
+        </a>
       </section>
 
       <div className="flex-1 w-full max-w-7xl mx-auto flex flex-col items-center gap-16 px-4 pt-16 pb-16">
 
-        {/* Overview */}
-        <section className="max-w-3xl text-center space-y-4">
+        {/* Overview (scroll-mt keeps it below the sticky header on jump) */}
+        <section id="overview" className="max-w-3xl text-center space-y-4 scroll-mt-36">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Overview
           </h2>

@@ -5,7 +5,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[calc(100svh-3.5rem)] w-full items-center justify-center bg-background">
+    <div className="flex min-h-[calc(100svh-7rem)] w-full items-center justify-center bg-background">
       <Card className="w-full max-w-md border-dashed border-2 rounded-none shadow-none">
         <CardHeader className="border-b border-dashed pb-4">
           <div className="flex items-center space-x-2">

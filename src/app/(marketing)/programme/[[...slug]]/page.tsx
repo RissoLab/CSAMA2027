@@ -69,7 +69,7 @@ export default async function Page({ params }: Props) {
       </div>
       {showToc && (
         <div className="hidden text-sm xl:block">
-          <div className="sticky top-16 -mt-10 h-[calc(100vh-3.5rem)] pt-4">
+          <div className="sticky top-28 -mt-10 h-[calc(100vh-7rem)] pt-4">
             <DashboardTableOfContents toc={page.toc.content} />
           </div>
         </div>

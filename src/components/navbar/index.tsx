@@ -5,7 +5,6 @@ import ThemeToggler from "@/components/theme/toggler";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
-import { CalendarDaysIcon } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { CommandMenu } from "./command-menu";
@@ -17,53 +16,67 @@ export default function Navbar() {
   // Show the sidebar toggle only where the left sidebar is actually rendered.
   const showSidebar = shouldShowSidebar(pathname);
 
+  // Below sm there is no header bar: a floating hamburger in the top-left
+  // opens the mobile menu (and, on section pages, a second button opens the
+  // section sidebar).
+  // Glass header (sm+): translucent background + blur, so content (and the
+  // home banner, which extends underneath) shows through when scrolled.
+  // Logo and menu text scale down on narrow widths so the horizontal menu
+  // stays on one line from sm up.
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background">
-      <nav className="mx-auto flex h-14 max-w-[1600px] items-center gap-2 px-3 sm:px-4">
-        {/* Sidebar toggle, anchored to the far left. When the sidebar isn't
-            shown, an invisible placeholder of the same size keeps the logo
-            (and the rest of the bar) in exactly the same position. */}
-        {showSidebar ? (
-          <SidebarTrigger />
-        ) : (
-          <span className="size-7 shrink-0" aria-hidden />
+    <>
+      <div className="fixed left-3 top-3 z-50 flex items-center gap-2 sm:hidden">
+        <MobileNav />
+        {showSidebar && (
+          <SidebarTrigger className="size-10 rounded-full border border-border/50 bg-background/70 backdrop-blur-md" />
         )}
+      </div>
 
-        {/* Brand */}
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-2 text-sm font-semibold whitespace-nowrap"
-        >
-          <CalendarDaysIcon size={18} />
-          {siteConfig.name}
-        </Link>
+      <header className="sticky top-0 z-50 hidden w-full border-b border-border/50 bg-background/70 backdrop-blur-md sm:block">
+        <nav className="mx-auto flex h-28 max-w-[1600px] items-center gap-2 px-3 sm:px-4">
+          {/* Sidebar toggle, anchored to the far left. When the sidebar isn't
+              shown, an invisible placeholder of the same size keeps the logo
+              (and the rest of the bar) in exactly the same position. */}
+          {showSidebar ? (
+            <SidebarTrigger />
+          ) : (
+            <span className="size-7 shrink-0" aria-hidden />
+          )}
 
-        {/* Inline menu (large screens only) */}
-        <div className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex">
-          {visibleMenuItems().map((item) => (
-            <NavItemComponent
-              key={item.title}
-              title={item.title}
-              href={item.href ?? ""}
+          {/* Brand: conference logo (placeholder: 2026 logo, swap for the
+              official 2027 logo when available). */}
+          <Link href="/" className="flex shrink-0 items-center">
+            <img
+              src="/images/csama-logo.webp"
+              alt={siteConfig.name}
+              className="h-12 w-auto md:h-16 lg:h-20"
             />
-          ))}
-        </div>
+          </Link>
 
-        {/* Right-side actions */}
-        <div className="ml-auto flex items-center gap-1 xl:ml-0">
-          {/* Hamburger (below xl) */}
-          <MobileNav />
-
-          {/* Search (wide screens). The component stays mounted at every size,
-              so the ⌘K command palette always works. */}
-          <div className="hidden items-center gap-2 2xl:flex">
-            <CommandMenu />
+          {/* Inline menu */}
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-1">
+            {visibleMenuItems().map((item) => (
+              <NavItemComponent
+                key={item.title}
+                title={item.title}
+                href={item.href ?? ""}
+              />
+            ))}
           </div>
 
-          <ThemeToggler />
-        </div>
-      </nav>
-    </header>
+          {/* Right-side actions */}
+          <div className="ml-auto flex items-center gap-1">
+            {/* Search (wide screens). The component stays mounted at every size,
+                so the ⌘K command palette always works. */}
+            <div className="hidden items-center gap-2 2xl:flex">
+              <CommandMenu />
+            </div>
+
+            <ThemeToggler />
+          </div>
+        </nav>
+      </header>
+    </>
   );
 }
 
@@ -84,7 +97,7 @@ const NavItemComponent = ({
     <Link
       href={href}
       className={cn(
-        "px-1.5 py-1.5 text-sm font-normal whitespace-nowrap transition-colors",
+        "px-1 py-1.5 text-xs font-normal whitespace-nowrap transition-colors md:px-1.5 md:text-sm lg:text-base",
         active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
       )}
     >

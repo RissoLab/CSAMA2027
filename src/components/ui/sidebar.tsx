@@ -711,10 +711,13 @@ function ContentSidebar({ items }: { items: SidebarEntry[] }) {
   const pathname = usePathname()
 
   return (
-    // The shadcn sidebar is `fixed inset-y-0`. Offset it below the sticky top
-    // menu bar (h-14 = 3.5rem) so it doesn't render underneath it.
-    <Sidebar style={{ top: "3.5rem", height: "calc(100svh - 3.5rem)" }}>
+    // The shadcn sidebar is `fixed inset-y-0`. From sm up, the sticky top menu
+    // bar (h-28 = 7rem) sits above it; below sm there is no header bar, so the
+    // panel spans the full viewport height (pt-16 keeps its items below the
+    // floating top-left buttons).
+    <Sidebar className="h-svh sm:top-28 sm:h-[calc(100svh-7rem)]">
       <SidebarContent>
+        <div className="pt-16 sm:pt-0">
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
@@ -730,6 +733,7 @@ function ContentSidebar({ items }: { items: SidebarEntry[] }) {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        </div>
       </SidebarContent>
     </Sidebar>
   )

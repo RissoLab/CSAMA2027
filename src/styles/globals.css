@@ -218,8 +218,15 @@
   color: hsl(var(--secondary));
 }
 
+/* No visible scrollbars: the page content spans the full physical
+   viewport width, so the home banner (and page backgrounds) reach the
+   right edge with no strip between. Scrolling still works
+   (wheel/touch/keyboard). */
+html {
+  scrollbar-width: none; /* Firefox */
+}
 *::-webkit-scrollbar {
-  width: 0.25rem;
+  display: none; /* Chromium / Safari */
 }
 
 /* view transition */

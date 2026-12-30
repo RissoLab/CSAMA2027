@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/sheet";
 import {
   GithubIcon,
-  HamburgerIcon,
+  MenuIcon,
 } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 import { Button } from "@/components/ui/button";
@@ -26,18 +26,23 @@ export default function MobileNav() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="block xl:hidden size-8">
-        <HamburgerIcon className="mx-1" />
+      {/* Glass chip (matches the header's translucency); the wrapper in
+          navbar/index.tsx pins it to the top-left. */}
+      <SheetTrigger className="flex size-10 items-center justify-center rounded-full border border-border/50 bg-background/70 backdrop-blur-md">
+        <MenuIcon className="size-5" />
       </SheetTrigger>
-      <SheetContent side="left" className="overflow-y-scroll">
-        <SheetHeader>
-          <SheetTitle className="w-full text-left mb-2">
-            <Link href="/">
-              <h1 className="text-lg md:text-xl font-bold">
-                {siteConfig.name}
-              </h1>
-            </Link>
-          </SheetTitle>
+      {/* Glass panel, same treatment as the header: translucent + blur */}
+      <SheetContent side="left" className="overflow-y-scroll bg-background/70 backdrop-blur-md">
+        <SheetHeader className="items-center justify-center">
+          <SheetTitle className="sr-only">{siteConfig.name}</SheetTitle>
+          {/* Same logo as the header, replacing the former site name */}
+          <Link href="/" className="my-2">
+            <img
+              src="/images/csama-logo.webp"
+              alt={siteConfig.name}
+              className="h-16 w-auto"
+            />
+          </Link>
         </SheetHeader>
         <div className="flex flex-col">
           {visibleMenuItems().map((item) => (
@@ -61,7 +66,7 @@ export default function MobileNav() {
           ))}
         </div>
         <Separator className="my-2" />
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-center gap-2">
           <Button size="icon" variant="ghost" className="rounded-full" asChild>
             <a href={siteConfig.socials.github} target="_blank">
               <GithubIcon />
@@ -103,7 +108,7 @@ const NavItemComponent = ({
     <Link
       href={href}
       className={cn(
-        "relative py-1 cursor-pointer",
+        "relative py-1 pl-4 cursor-pointer",
         "transition-all duration-200 ease-out"
       )}
       onClick={() => setOpen(false)}
