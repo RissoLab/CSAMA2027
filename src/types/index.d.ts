@@ -11,10 +11,6 @@ export type SiteConfig = {
     name: string;
     url: string;
   }
-  socials: {
-    github: string;
-    x: string;
-  }
   sidebar: {
     /**
      * Master switch for the left sidebar.

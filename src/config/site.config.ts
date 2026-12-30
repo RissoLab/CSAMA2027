@@ -23,10 +23,6 @@ export const siteConfig: SiteConfig = {
     name: "rds_agi",
     url: "https://rdsx.dev",
   },
-  socials: {
-    github: "https://github.com/rudrodip/mdx4",
-    x: "https://x.com/rds_agi",
-  },
   sidebar: {
     // Master switch for the left sidebar (docs + conference sections).
     // It is only rendered on sections that have subpages to show.

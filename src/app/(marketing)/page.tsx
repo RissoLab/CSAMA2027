@@ -98,6 +98,10 @@ export default function Home() {
           className="block h-svh w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/30" aria-hidden />
+        {/* Extra darkening over the (transparent) header zone only, so the
+            white menu text stays readable on the bright parts of the image;
+            it fades out before the hero title. */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent" aria-hidden />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 text-center text-white sm:pt-28">
           <div className="space-y-2">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">

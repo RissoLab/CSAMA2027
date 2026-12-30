@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ThemeToggler from "@/components/theme/toggler";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -16,13 +16,27 @@ export default function Navbar() {
   // Show the sidebar toggle only where the left sidebar is actually rendered.
   const showSidebar = shouldShowSidebar(pathname);
 
+  // The header is fully transparent while the page is at the very top; the
+  // glass (translucent background + blur + bottom border) appears on scroll.
+  const [scrolled, setScrolled] = useState(false);
+  // Transparent header over the home banner: white text keeps the menu
+  // readable on the (dark) image. Everywhere else the page background is
+  // plain, so the theme's foreground color is the right one.
+  const light = !scrolled && pathname === "/";
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // Below sm there is no header bar: a floating hamburger in the top-left
   // opens the mobile menu (and, on section pages, a second button opens the
   // section sidebar).
-  // Glass header (sm+): translucent background + blur, so content (and the
-  // home banner, which extends underneath) shows through when scrolled.
-  // Logo and menu text scale down on narrow widths so the horizontal menu
-  // stays on one line from sm up.
+  // Glass header (sm+): the glass treatment only applies while scrolled, so
+  // content (and the home banner, which extends underneath) shows through
+  // when scrolled. Logo and menu text scale down on narrow widths so the
+  // horizontal menu stays on one line from sm up.
   return (
     <>
       <div className="fixed left-3 top-3 z-50 flex items-center gap-2 sm:hidden">
@@ -32,7 +46,16 @@ export default function Navbar() {
         )}
       </div>
 
-      <header className="sticky top-0 z-50 hidden w-full border-b border-border/50 bg-background/70 backdrop-blur-md sm:block">
+      <header
+        className={cn(
+          "sticky top-0 z-50 hidden w-full border-b transition-[background-color,border-color,backdrop-filter] duration-300 sm:block",
+          scrolled
+            ? "border-border/50 bg-background/70 backdrop-blur-md"
+            : light
+              ? "border-transparent bg-transparent text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]"
+              : "border-transparent bg-transparent"
+        )}
+      >
         <nav className="mx-auto flex h-28 max-w-[1600px] items-center gap-2 px-3 sm:px-4">
           {/* Sidebar toggle, anchored to the far left. When the sidebar isn't
               shown, an invisible placeholder of the same size keeps the logo
@@ -60,6 +83,7 @@ export default function Navbar() {
                 key={item.title}
                 title={item.title}
                 href={item.href ?? ""}
+                light={light}
               />
             ))}
           </div>
@@ -83,9 +107,11 @@ export default function Navbar() {
 const NavItemComponent = ({
   title,
   href,
+  light,
 }: {
   title: string;
   href: string;
+  light?: boolean;
 }) => {
   const pathname = usePathname();
   const active =
@@ -93,12 +119,19 @@ const NavItemComponent = ({
 
   // Active state changes color only: changing font weight would change the
   // item width and make the centered menu shift on navigation.
+  // `light`: transparent header over the home banner (white on the image).
   return (
     <Link
       href={href}
       className={cn(
         "px-1 py-1.5 text-xs font-normal whitespace-nowrap transition-colors md:px-1.5 md:text-sm lg:text-base",
-        active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+        active
+          ? light
+            ? "text-white"
+            : "text-foreground"
+          : light
+            ? "text-white/90 hover:text-white"
+            : "text-muted-foreground hover:text-foreground"
       )}
     >
       {title}
