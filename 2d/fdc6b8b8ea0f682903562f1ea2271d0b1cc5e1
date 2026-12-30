@@ -1,0 +1,68 @@
+src/app/(marketing)/lectures/not-found.tsx
+  s_82eb4b3f1acc60::t_2848187e736d78 6,8-16
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 7
+src/app/(marketing)/registration/not-found.tsx
+  s_82eb4b3f1acc60::t_2848187e736d78 6,8-16
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 7
+src/app/(marketing)/contacts/not-found.tsx
+  s_82eb4b3f1acc60::t_2848187e736d78 6,8-16
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 7
+src/app/(marketing)/code-of-conduct/not-found.tsx
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 7
+  s_82eb4b3f1acc60::t_2848187e736d78 6,8-16
+src/components/theme/toggler.tsx
+  s_82eb4b3f1acc60::t_771ab796f45128 41-45
+src/app/(marketing)/labs/not-found.tsx
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 7
+  s_82eb4b3f1acc60::t_2848187e736d78 6,8-16
+src/components/navbar/command-menu.tsx
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 168
+src/components/navbar/mobile.tsx
+  s_82eb4b3f1acc60::t_f0a97fd5cf4a8e 30-33,99-100
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 27
+src/app/(marketing)/installation/not-found.tsx
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 7
+  s_82eb4b3f1acc60::t_2848187e736d78 6,8-16
+src/styles/globals.css
+  s_82eb4b3f1acc60::t_9ba89557d4b2ce 83-86,122-125,141-143
+  s_82eb4b3f1acc60::t_8b8e7ba1ef3c30 82,121,136-140,144
+src/app/(marketing)/docs/not-found.tsx
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 9
+  s_82eb4b3f1acc60::t_150de491a5559f 8
+src/components/navbar/index.tsx
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 45,53
+  s_82eb4b3f1acc60::t_e0a65382d26c61 134-137
+  s_82eb4b3f1acc60::t_6239e1ba831956 51,59
+src/components/mdx/components.tsx
+  s_82eb4b3f1acc60::t_c2b3c3b414e533 152-154,156,158
+  s_82eb4b3f1acc60::t_9a8ff9472f9fb1 150-151,157,159-160,165-168,178,190
+src/components/mdx/toc.tsx
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 34
+src/app/(marketing)/travel-accommodation/not-found.tsx
+  s_82eb4b3f1acc60::t_2848187e736d78 6,8-16
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 7
+src/app/(marketing)/page.tsx
+  s_82eb4b3f1acc60::t_208daca3449fe2 127,129-132
+src/app/(marketing)/venue/not-found.tsx
+  s_82eb4b3f1acc60::t_2848187e736d78 6,8-16
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 7
+src/app/(marketing)/programme/not-found.tsx
+  s_82eb4b3f1acc60::t_2848187e736d78 6,8-16
+  s_82eb4b3f1acc60::t_c32eff1bef67e4 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2dfdc6b8b8ea0f682903562f1ea2271d0b1cc5e1",
+  "prompts": {},
+  "sessions": {
+    "s_82eb4b3f1acc60": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7653e741ffegsA6ABwIlmMEmA",
+        "model": "nw-full"
+      },
+      "human_author": "Riccardo Ceccaroni <riccardo.ceccaroni.95@gmail.com>"
+    }
+  }
+}
