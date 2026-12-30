@@ -2,8 +2,9 @@ import { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
   name: "CSAMA 2027",
-  title: "Modern MDX Template with Next.js 15",
-  description: "A sleek and modern template for building documentation and blogs with Next.js 15, MDX, Velite, Tailwind CSS V4, and Shadcn UI components",
+  title: "CSAMA 2027 - Biological Data Science",
+  description:
+    "The one-week intensive summer school Biological Data Science teaches advanced computational analyses of modern molecular data types in biology and biomedicine, including single cell and spatial omics.",
   origin: "https://mdx4.rdsx.dev",
   keywords: [
     "Next.js 15",

@@ -13,7 +13,11 @@ export default function DocsLayout({
   return (
     <>
       {showSidebar && <ContentSidebar items={entries} />}
-      <main className="flex-1 w-full min-w-0">
+      <main className="flex-1 w-full min-w-0 md:pl-(--sidebar-width)">
+        {/* Always reserve the sidebar's 256px (--sidebar-width) on the left:
+            whether the sidebar is open, closed, or the section has none,
+            the page starts at the same position and the (fixed) panel
+            slides into this empty strip without overlapping. */}
         <div className="max-w-7xl mx-auto">{children}</div>
       </main>
     </>

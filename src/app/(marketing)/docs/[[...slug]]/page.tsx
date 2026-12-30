@@ -23,7 +23,7 @@ type DocPageProps = {
 async function getDocFromParams({ params }: { params: Promise<DocPageProps> }) {
   const parameters = await params;
   const slug = parameters.slug?.join("/") || "";
-  const doc = docs.find((doc) => doc.slugAsParams === slug);
+  const doc = docs.find((doc) => doc.slugAsParams === slug && doc.published);
 
   if (!doc) {
     return null;
@@ -71,9 +71,11 @@ export async function generateMetadata({
 export async function generateStaticParams(): Promise<
   { slug: string[] }[]
 > {
-  return docs.map((doc) => ({
-    slug: doc.slugAsParams.split("/"),
-  }));
+  return docs
+    .filter((doc) => doc.published)
+    .map((doc) => ({
+      slug: doc.slugAsParams.split("/"),
+    }));
 }
 
 export default async function DocPage({ params }: { params: Promise<DocPageProps> }) {

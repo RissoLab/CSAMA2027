@@ -13,12 +13,16 @@ type Props = { params: Promise<{ slug: string[] }> };
 
 function findPage(slug: string[] | undefined) {
   const key = [SECTION, ...(slug ?? [])].filter(Boolean).join("/");
-  return pages.find((p) => p.slug === key) ?? null;
+  return pages.find((p) => p.slug === key && p.published) ?? null;
 }
 
 export function generateStaticParams() {
   return pages
-    .filter((p) => p.slug === SECTION || p.slug.startsWith(`${SECTION}/`))
+    .filter(
+      (p) =>
+        p.published &&
+        (p.slug === SECTION || p.slug.startsWith(`${SECTION}/`))
+    )
     .map((p) => ({ slug: p.slug.split("/").slice(1) }));
 }
 
