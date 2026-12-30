@@ -24,11 +24,13 @@ export default function MobileNav() {
     <Sheet open={open} onOpenChange={setOpen}>
       {/* Glass chip (matches the header's translucency); the wrapper in
           navbar/index.tsx pins it to the top-left. */}
-      <SheetTrigger className="flex size-10 items-center justify-center rounded-full border border-border/50 bg-background/70 backdrop-blur-md">
+      <SheetTrigger className="flex size-10 items-center justify-center rounded-full border border-border/50 bg-background/40 shadow-md shadow-black/5 backdrop-blur-xl backdrop-saturate-150">
         <MenuIcon className="size-5" />
       </SheetTrigger>
-      {/* Glass panel, same treatment as the header: translucent + blur */}
-      <SheetContent side="left" className="overflow-y-scroll bg-background/70 backdrop-blur-md">
+      {/* Solid panel: over the banner the translucent glass read muddy and
+          the menu text was hard to read, so the sheet uses a plain theme
+          background (correct in light and dark automatically). */}
+      <SheetContent side="left" className="overflow-y-scroll bg-background">
         <SheetHeader className="items-center justify-center">
           <SheetTitle className="sr-only">{siteConfig.name}</SheetTitle>
           {/* Same logo as the header, replacing the former site name */}
@@ -94,8 +96,8 @@ const NavItemComponent = ({
     >
       <span
         className={cn(
-          "relative z-10 mix-blend-difference text-background dark:text-foreground/70",
-          active ? "text-background dark:text-foreground font-semibold" : ""
+          "relative z-10 text-muted-foreground",
+          active ? "text-foreground font-semibold" : ""
         )}
       >
         {title}

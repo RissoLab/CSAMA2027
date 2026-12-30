@@ -124,9 +124,12 @@ export default function Home() {
         <a
           href="#overview"
           aria-label="Vai a Overview"
-          className="absolute inset-x-0 bottom-4 z-10 flex justify-center text-white transition-opacity hover:opacity-70 animate-[bounce_2.5s_ease-in-out_infinite]"
+          className="absolute inset-x-0 bottom-4 z-10 flex justify-center transition-opacity hover:opacity-70 animate-[bounce_2.5s_ease-in-out_infinite]"
         >
-          <ChevronDown className="h-8 w-8" />
+          {/* On-image glass chip (white-based, the backdrop is the photo) */}
+          <span className="flex size-12 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-lg shadow-black/10 backdrop-blur-md">
+            <ChevronDown className="h-5 w-5" />
+          </span>
         </a>
       </section>
 
@@ -157,6 +160,7 @@ export default function Home() {
         </section>
 
         {/* Faculty and Teaching Assistants */}
+        {/*
         <section className="w-full space-y-10">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-center">
             Faculty and Teaching Assistants
@@ -182,7 +186,7 @@ export default function Home() {
             ))}
           </div>
         </section>
-
+        */}
         {/* Collaborators */}
         <section className="space-y-6">
           <p className="text-sm sm:text-base text-muted-foreground text-center">

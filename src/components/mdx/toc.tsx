@@ -31,7 +31,7 @@ export function DashboardTableOfContents({ toc }: TocProps) {
   const mounted = useMounted();
 
   return mounted ? (
-    <div className="space-y-2">
+    <div className="space-y-2 rounded-2xl border border-border/50 bg-background/40 p-4 shadow-md shadow-black/5 backdrop-blur-xl backdrop-saturate-150">
       <p className="font-medium">On this page</p>
       <Tree tree={toc} activeItem={activeHeading} />
     </div>

@@ -42,21 +42,21 @@ export default function Navbar() {
       <div className="fixed left-3 top-3 z-50 flex items-center gap-2 sm:hidden">
         <MobileNav />
         {showSidebar && (
-          <SidebarTrigger className="size-10 rounded-full border border-border/50 bg-background/70 backdrop-blur-md" />
+          <SidebarTrigger className="size-10 rounded-full border border-border/50 bg-background/40 shadow-md shadow-black/5 backdrop-blur-xl backdrop-saturate-150" />
         )}
       </div>
 
       <header
         className={cn(
-          "sticky top-0 z-50 hidden w-full border-b transition-[background-color,border-color,backdrop-filter] duration-300 sm:block",
+          "sticky top-0 z-50 hidden h-28 w-full border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 sm:block",
           scrolled
-            ? "border-border/50 bg-background/70 backdrop-blur-md"
+            ? "border-border/50 bg-background/40 shadow-lg shadow-black/5 backdrop-blur-xl backdrop-saturate-150"
             : light
               ? "border-transparent bg-transparent text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]"
               : "border-transparent bg-transparent"
         )}
       >
-        <nav className="mx-auto flex h-28 max-w-[1600px] items-center gap-2 px-3 sm:px-4">
+        <nav className="mx-auto flex h-full max-w-[1600px] items-center gap-2 px-3 sm:px-4">
           {/* Sidebar toggle, anchored to the far left. When the sidebar isn't
               shown, an invisible placeholder of the same size keeps the logo
               (and the rest of the bar) in exactly the same position. */}
@@ -131,7 +131,10 @@ const NavItemComponent = ({
             : "text-foreground"
           : light
             ? "text-white/90 hover:text-white"
-            : "text-muted-foreground hover:text-foreground"
+            // Scrolled/glass (and plain non-home pages): muted-foreground is
+            // too faint over the translucent glass, so inactive items use
+            // 80% of the theme foreground — readable in light and dark.
+            : "text-foreground/80 hover:text-foreground"
       )}
     >
       {title}

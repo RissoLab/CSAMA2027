@@ -147,14 +147,25 @@ export const mdxComponents = {
     <img className={cn("rounded-md border", className)} alt={alt} {...props} />
   ),
   hr: ({ ...props }) => <hr className="my-4 md:my-8" {...props} />,
+  // Tables share the site's glass language: translucent surface, hairline
+  // border, rounded corners, soft shadow; tinted header row, hover highlight.
+  // The glass shell lives on the wrapper (not the <table>): block boxes clip
+  // their overflow to the rounded corners, table boxes do not — otherwise
+  // the inner cell backgrounds poke out with square corners.
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
-    <div className="my-6 w-full overflow-y-auto">
-      <table className={cn("w-full", className)} {...props} />
+    <div className="my-6 w-full overflow-x-auto rounded-2xl border border-border/50 bg-background/40 shadow-lg shadow-black/5 backdrop-blur-xl backdrop-saturate-150">
+      <table
+        className={cn("w-full border-separate border-spacing-0 text-sm", className)}
+        {...props}
+      />
     </div>
   ),
   tr: ({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
     <tr
-      className={cn("m-0 border-t p-0 even:bg-muted", className)}
+      className={cn(
+        "m-0 border-t border-border/50 p-0 transition-colors first:border-t-0 hover:bg-muted/30",
+        className
+      )}
       {...props}
     />
   ),
@@ -164,7 +175,7 @@ export const mdxComponents = {
   }: React.HTMLAttributes<HTMLTableHeaderCellElement>) => (
     <th
       className={cn(
-        "border px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
+        "bg-muted/40 px-4 py-3 text-left align-bottom font-semibold [&[align=center]]:text-center [&[align=right]]:text-right",
         className
       )}
       {...props}
@@ -176,7 +187,7 @@ export const mdxComponents = {
   }: React.HTMLAttributes<HTMLTableDataCellElement>) => (
     <td
       className={cn(
-        "border px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right",
+        "px-4 py-3 text-left align-top [&[align=center]]:text-center [&[align=right]]:text-right",
         className
       )}
       {...props}

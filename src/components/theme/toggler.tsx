@@ -38,11 +38,11 @@ export function useThemeToggle() {
   };
 
   const toggleTheme = () => {
-    // @ts-ignore: startViewTransition is not yet in the TypeScript DOM lib
-    if (!document.startViewTransition) switchTheme();
-
-    // @ts-ignore: startViewTransition is not yet in the TypeScript DOM lib
-    document.startViewTransition(switchTheme);
+    // Instant swap, no document.startViewTransition: the mobile menu is a
+    // portaled backdrop-filter panel and Chrome's view-transition snapshots
+    // render it broken (the reveal wedge slices through it and the blur is
+    // lost), so the wedge animation only made switching look glitchy.
+    switchTheme();
   };
 
   return { theme, toggleTheme };

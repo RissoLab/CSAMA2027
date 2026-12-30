@@ -79,6 +79,11 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* Soft brand-tinted glows for the page background (see body) */
+  --bg-glow-1: oklch(0.93 0.05 230 / 0.6);
+  --bg-glow-2: oklch(0.94 0.055 185 / 0.5);
+  --bg-glow-3: oklch(0.93 0.05 270 / 0.45);
+  --bg-glow-4: oklch(0.94 0.055 165 / 0.45);
 }
 
 .dark {
@@ -113,6 +118,11 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  /* Soft brand-tinted glows for the page background (see body) */
+  --bg-glow-1: oklch(0.33 0.065 230 / 0.45);
+  --bg-glow-2: oklch(0.31 0.06 185 / 0.38);
+  --bg-glow-3: oklch(0.33 0.065 270 / 0.32);
+  --bg-glow-4: oklch(0.31 0.06 165 / 0.32);
 }
 
 @layer base {
@@ -123,6 +133,15 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
     height: 100%;
+    /* Subtle brand-tinted glows (fixed) over the background color: the page
+       is never flat white/black, and the glass surfaces have something to
+       blur, which is what makes the glass effect read. */
+    background-image:
+      radial-gradient(55rem 35rem at 12% -5%, var(--bg-glow-1), transparent 65%),
+      radial-gradient(45rem 30rem at 105% 25%, var(--bg-glow-2), transparent 65%),
+      radial-gradient(50rem 35rem at -5% 70%, var(--bg-glow-3), transparent 65%),
+      radial-gradient(50rem 35rem at 90% 105%, var(--bg-glow-4), transparent 65%);
+    background-attachment: fixed;
   }
 }
 
