@@ -1,0 +1,231 @@
+src/app/(marketing)/venue/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_ff6ed0295fa524 4,6,8,38-41,43-49,54-64,66-73
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-3,5,7,9-37,42,65,74-75
+  s_82eb4b3f1acc60::t_e15b28c335adc5 50-53
+src/app/(marketing)/installation/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_ff6ed0295fa524 4,6,8,38-41,43-49,54-64,66-73
+  s_82eb4b3f1acc60::t_5e9ab9a22b332a 50-53
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-3,5,7,9-37,42,65,74-75
+content/registration/index.mdx
+  s_82eb4b3f1acc60::t_8cab008e3c207a 10,12-53
+  s_82eb4b3f1acc60::t_f4fc7f837311c4 4
+  s_82eb4b3f1acc60::t_5c638eb3059371 1-3,8-9,11
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 5-7
+src/app/(marketing)/lectures/not-found.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-2,5-16
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3-4,17
+src/app/(marketing)/venue/layout.tsx
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3,6,19
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 2,4-5,7-18
+content/travel-accommodation/index.mdx
+  s_82eb4b3f1acc60::t_f4fc7f837311c4 4
+  s_82eb4b3f1acc60::t_1b64e025cb5303 10,12-44
+  s_82eb4b3f1acc60::t_5c638eb3059371 1-3,8-9,11
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 5-7
+src/app/(marketing)/registration/layout.tsx
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 2,4-5,7-18
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3,6,19
+src/app/(marketing)/installation/not-found.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-2,5-16
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3-4,17
+src/app/(marketing)/code-of-conduct/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_b9a5211bdacff7 50-53
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-3,5,7,9-37,42,65,74-75
+  s_82eb4b3f1acc60::t_ff6ed0295fa524 4,6,8,38-41,43-49,54-64,66-73
+src/components/navbar/command-menu.tsx
+  s_82eb4b3f1acc60::t_82faa5b015bd9f 23,91,130
+  s_82eb4b3f1acc60::t_5b42eb69c4c41d 93
+src/components/navbar/index.tsx
+  s_82eb4b3f1acc60::t_c03d8758952d51 8
+  s_82eb4b3f1acc60::t_9012b08710d0a3 23-26,28-31
+  s_82eb4b3f1acc60::t_d848fba1bda647 81-82,87-88
+  s_82eb4b3f1acc60::t_e074231df60c35 57,59-60
+  s_82eb4b3f1acc60::t_3c157bbb8d2eb9 58
+  s_82eb4b3f1acc60::t_a6db475dc98188 16-19,21-22,32-42,51-56,61-62,65-66
+  s_82eb4b3f1acc60::t_e7ca0432f5e235 13,43
+src/app/(marketing)/contacts/not-found.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-2,5-16
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3-4,17
+content/installation/index.mdx
+  s_82eb4b3f1acc60::t_5c638eb3059371 1-3,8-9,11
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 5-7
+  s_82eb4b3f1acc60::t_55ad44ba5f2ce0 10,12-150
+  s_82eb4b3f1acc60::t_f4fc7f837311c4 4
+src/app/(marketing)/travel-accommodation/layout.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 2,4-5,7-18
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3,6,19
+src/app/(marketing)/contacts/layout.tsx
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3,6,19
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 2,4-5,7-18
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+src/app/(marketing)/code-of-conduct/layout.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 2,4-5,7-18
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3,6,19
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+src/app/(marketing)/programme/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_0d9b47115ce4e0 50-53
+  s_82eb4b3f1acc60::t_6db176f9ef80c0 4,6,8,38-41,43-49,54-64,66-73
+  s_82eb4b3f1acc60::t_8dc47226fbf76d 2-3,5,7,14-37,42,65,74-75
+  s_82eb4b3f1acc60::t_b3b4c7ecba5e01 1
+  s_82eb4b3f1acc60::t_3d9ff3ed9e5c04 9-13
+src/app/layout.tsx
+  s_82eb4b3f1acc60::t_316527033bef70 70-80
+content/programme/index.mdx
+  s_82eb4b3f1acc60::t_5c638eb3059371 1-3,8-9
+  s_82eb4b3f1acc60::t_89cdf9064d2598 10-104
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 5-7
+  s_82eb4b3f1acc60::t_f4fc7f837311c4 4
+src/app/(marketing)/programme/not-found.tsx
+  s_82eb4b3f1acc60::t_44f01b4980523d 1-2,5-16
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3-4,17
+src/app/(marketing)/registration/not-found.tsx
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3-4,17
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-2,5-16
+src/app/(marketing)/labs/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_ff6ed0295fa524 4,6,8,38-41,43-49,54-64,66-73
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-3,5,7,9-37,42,65,74-75
+  s_82eb4b3f1acc60::t_4293f01f800cda 50-53
+src/app/(marketing)/contacts/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-3,5,7,9-37,42,65,74-75
+  s_82eb4b3f1acc60::t_d7fd2f68518d39 50-53
+  s_82eb4b3f1acc60::t_ff6ed0295fa524 4,6,8,38-41,43-49,54-64,66-73
+src/app/(marketing)/lectures/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-3,5,7,9-37,42,65,74-75
+  s_82eb4b3f1acc60::t_ff6ed0295fa524 4,6,8,38-41,43-49,54-64,66-73
+  s_82eb4b3f1acc60::t_b94e2e5e651d1e 50-53
+content/labs/index.mdx
+  s_82eb4b3f1acc60::t_89a83e949e7b0a 12
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 5-7
+  s_82eb4b3f1acc60::t_f4fc7f837311c4 4
+  s_82eb4b3f1acc60::t_5c638eb3059371 1-3,8-11
+content/lectures/index.mdx
+  s_82eb4b3f1acc60::t_f4fc7f837311c4 4
+  s_82eb4b3f1acc60::t_5c638eb3059371 1-3,8-11
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 5-7
+  s_82eb4b3f1acc60::t_89a83e949e7b0a 12
+content/venue/index.mdx
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 5-7
+  s_82eb4b3f1acc60::t_f4fc7f837311c4 4
+  s_82eb4b3f1acc60::t_6f73b2522084f6 10,12-30
+  s_82eb4b3f1acc60::t_5c638eb3059371 1-3,8-9,11
+src/lib/sidebar.ts
+  s_82eb4b3f1acc60::t_0de5fc80df6a35 7,9,12,14-15,22,28-35
+  s_82eb4b3f1acc60::t_63cfb9f42bc8a3 1,5,13,64-65,69-74
+  s_82eb4b3f1acc60::t_177f9d6afda8d2 39
+  s_82eb4b3f1acc60::t_03837e0790eab4 2,4,6,36-37,43-44,63,67-68,75
+  s_82eb4b3f1acc60::t_3801d604ccba75 3,8,11,16,18-21,23-24,26-27,38,40,47,50-52,54-58,60-62,66
+  s_82eb4b3f1acc60::t_75faac5d196360 10,17,25,41-42,45-46,48-49,53,59
+src/app/(marketing)/programme/layout.tsx
+  s_82eb4b3f1acc60::t_97af2480a4bbaa 2,4-5,7-18
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3,6,19
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+src/config/marketing.config.ts
+  s_82eb4b3f1acc60::t_68a50a822aa4b6 3-6,12-47
+content/docs/license.mdx
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 6-7
+src/app/(marketing)/docs/layout.tsx
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+  s_82eb4b3f1acc60::t_9ac94040ea7717 2,9-12,14-17,19
+content/docs/components.mdx
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 7
+src/app/(marketing)/layout.tsx
+  s_82eb4b3f1acc60::t_39abe1d2cebbd2 19-28
+  s_82eb4b3f1acc60::t_c2693bae7895cf 1-4,10-13,29
+  s_82eb4b3f1acc60::t_cedaf49aa72cf6 14-18
+src/config/site.config.ts
+  s_82eb4b3f1acc60::t_18ea0d1c2918e0 28-29
+  s_82eb4b3f1acc60::t_cdc27fbfcf326e 30-31
+  s_82eb4b3f1acc60::t_7c404e4940e791 32
+  s_82eb4b3f1acc60::t_aa3f74e068b81f 4
+src/components/ui/sidebar.tsx
+  s_82eb4b3f1acc60::t_cef6b906680389 705-737,739
+  s_82eb4b3f1acc60::t_d6b3210a0e0578 4-5,10
+  s_82eb4b3f1acc60::t_81e8e0561b2f35 11
+src/app/(marketing)/page.tsx
+  s_82eb4b3f1acc60::t_2bd0fcfbfe9ca5 8
+src/app/(marketing)/code-of-conduct/not-found.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 2,6-16
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 4
+content/docs/index.mdx
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 7
+src/app/(marketing)/labs/not-found.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-2,5-16
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3-4,17
+content/docs/installation.mdx
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 7
+content/contacts/index.mdx
+  s_82eb4b3f1acc60::t_5c638eb3059371 1-3,8-9,11
+  s_82eb4b3f1acc60::t_2ef04a26a8ac3c 10,12-22
+  s_82eb4b3f1acc60::t_f4fc7f837311c4 4
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 5-7
+content/code-of-conduct/index.mdx
+  s_82eb4b3f1acc60::t_5c638eb3059371 1-3,8-9,11
+  s_82eb4b3f1acc60::t_f4fc7f837311c4 4
+  s_82eb4b3f1acc60::t_2f681c0605ffe1 10,12-108
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 5-7
+src/styles/globals.css
+  s_82eb4b3f1acc60::t_1c7e9aa7134816 134,136-137
+  s_82eb4b3f1acc60::t_642fd53eef60df 129-133,135
+src/app/(marketing)/venue/not-found.tsx
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3-4,17
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-2,5-16
+content/docs/contribute.mdx
+  s_82eb4b3f1acc60::t_9f0e09b721c76e 7
+src/types/index.d.ts
+  s_82eb4b3f1acc60::t_2e3658f5f21744 20-23
+  s_82eb4b3f1acc60::t_025753a3807239 18-19,24-26
+src/app/(marketing)/lectures/layout.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 2,4-5,7-18
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3,6,19
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+src/app/(marketing)/labs/layout.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 2,4-5,7-18
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3,6,19
+src/app/(marketing)/docs/not-found.tsx
+  s_82eb4b3f1acc60::t_c5e58d864e0329 8
+velite.config.ts
+  s_82eb4b3f1acc60::t_632fefbbf5c97b 37,40-41,43-47,55-59,69
+  s_82eb4b3f1acc60::t_c5c5f3ce9b5b19 50-54
+  s_82eb4b3f1acc60::t_bbb1fe41570e2b 24,48-49
+  s_82eb4b3f1acc60::t_9c2b7c7e3190af 38-39,42
+src/app/(marketing)/registration/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-3,5,7,9-37,42,65,74-75
+  s_82eb4b3f1acc60::t_3db18db63fc739 50-53
+  s_82eb4b3f1acc60::t_ff6ed0295fa524 4,6,8,38-41,43-49,54-64,66-73
+src/app/(marketing)/travel-accommodation/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-3,5,7,9-37,42,65,74-75
+  s_82eb4b3f1acc60::t_db8a192853734d 50-53
+  s_82eb4b3f1acc60::t_ff6ed0295fa524 4,6,8,38-41,43-49,54-64,66-73
+src/app/(marketing)/installation/layout.tsx
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 2,4-5,7-18
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3,6,19
+  s_82eb4b3f1acc60::t_469b44c7b9bff8 1
+src/components/navbar/mobile.tsx
+  s_82eb4b3f1acc60::t_af5c6a20186058 16
+  s_82eb4b3f1acc60::t_ccb77230fd4305 29
+  s_82eb4b3f1acc60::t_1ac0e3fb6e90b8 54-60
+  s_82eb4b3f1acc60::t_6ef15eff8b8434 22,43
+src/app/(marketing)/travel-accommodation/not-found.tsx
+  s_82eb4b3f1acc60::t_8c028c67b9cfbc 3-4,17
+  s_82eb4b3f1acc60::t_854a2a219ba1c7 1-2,5-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "630d8696efa02ca5349746e21e7fb41ec23ec23e",
+  "prompts": {},
+  "sessions": {
+    "s_82eb4b3f1acc60": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7653e741ffegsA6ABwIlmMEmA",
+        "model": "nw-full"
+      },
+      "human_author": "Riccardo Ceccaroni <riccardo.ceccaroni.95@gmail.com>"
+    }
+  }
+}
