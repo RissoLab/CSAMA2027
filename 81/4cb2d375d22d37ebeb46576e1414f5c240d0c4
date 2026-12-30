@@ -1,0 +1,74 @@
+src/app/(marketing)/venue/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 14-18
+content/code-of-conduct/index.mdx
+  s_82eb4b3f1acc60::t_91fbc64113a2fd 10,97,107
+  s_82eb4b3f1acc60::t_9e6ceea4f8ded3 106
+src/app/(marketing)/labs/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 14-18
+src/app/(marketing)/installation/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 14-18
+content/docs/index.mdx
+  s_82eb4b3f1acc60::t_fe7e3bf5df7322 4
+src/app/(marketing)/programme/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_f8b8b20a4362c2 16,21-25
+src/app/(marketing)/code-of-conduct/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 14-18
+src/app/(marketing)/programme/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 14-18
+src/app/(marketing)/code-of-conduct/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_f8b8b20a4362c2 16,21-25
+src/app/(marketing)/registration/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_f8b8b20a4362c2 16,21-25
+content/installation/index.mdx
+  s_82eb4b3f1acc60::t_1caa35b2a5dc4a 26,31,150
+src/app/(marketing)/installation/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_f8b8b20a4362c2 16,21-25
+src/app/(marketing)/travel-accommodation/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_f8b8b20a4362c2 16,21-25
+src/app/(marketing)/docs/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 16-20
+src/config/site.config.ts
+  s_82eb4b3f1acc60::t_e799f02b78bce0 5-7
+src/app/(marketing)/layout.tsx
+  s_82eb4b3f1acc60::t_d5a4bd4cb2bfae 20
+  s_82eb4b3f1acc60::t_ceba32cb9eeae2 14-17
+src/app/(marketing)/labs/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_f8b8b20a4362c2 16,21-25
+src/app/(marketing)/contacts/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 14-18
+src/app/(marketing)/lectures/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 14-18
+src/app/(marketing)/contacts/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_f8b8b20a4362c2 16,21-25
+src/app/(marketing)/docs/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_ab52d7adaa16a8 26,74-78
+src/app/(marketing)/page.tsx
+  s_82eb4b3f1acc60::t_0262598f7b901c 1-80,99-103,110-157,159-181,183,186
+  s_82eb4b3f1acc60::t_e7fd157b3b69f2 84-98,106,108
+content/docs/components.mdx
+  s_82eb4b3f1acc60::t_fe7e3bf5df7322 4
+src/app/(marketing)/lectures/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_f8b8b20a4362c2 16,21-25
+src/app/(marketing)/venue/[[...slug]]/page.tsx
+  s_82eb4b3f1acc60::t_f8b8b20a4362c2 16,21-25
+src/app/(marketing)/travel-accommodation/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 14-18
+src/app/(marketing)/registration/layout.tsx
+  s_82eb4b3f1acc60::t_695885e4a7c4d3 14-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "814cb2d375d22d37ebeb46576e1414f5c240d0c4",
+  "prompts": {},
+  "sessions": {
+    "s_82eb4b3f1acc60": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7653e741ffegsA6ABwIlmMEmA",
+        "model": "nw-full"
+      },
+      "human_author": "Riccardo Ceccaroni <riccardo.ceccaroni.95@gmail.com>"
+    }
+  }
+}
