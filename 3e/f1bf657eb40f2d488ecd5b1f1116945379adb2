@@ -1,0 +1,14 @@
+.woodpecker.yml
+  h_c24d027b38481a 58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3ef1bf657eb40f2d488ecd5b1f1116945379adb2",
+  "prompts": {},
+  "humans": {
+    "h_c24d027b38481a": {
+      "author": "Riccardo Ceccaroni <riccardo.ceccaroni.95@gmail.com>"
+    }
+  }
+}
