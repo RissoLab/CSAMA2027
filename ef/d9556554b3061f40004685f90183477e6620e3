@@ -1,0 +1,16 @@
+.woodpecker.yml
+  h_c24d027b38481a 2,4,7,17-18,23,34,38,44-46,48
+Dockerfile
+  h_c24d027b38481a 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "efd9556554b3061f40004685f90183477e6620e3",
+  "prompts": {},
+  "humans": {
+    "h_c24d027b38481a": {
+      "author": "Riccardo Ceccaroni <riccardo.ceccaroni.95@gmail.com>"
+    }
+  }
+}
