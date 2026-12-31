@@ -1,0 +1,14 @@
+README.md
+  h_c24d027b38481a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "71b3cc502cd4c74cb1ec511c8bc4bf09ec0dcc96",
+  "prompts": {},
+  "humans": {
+    "h_c24d027b38481a": {
+      "author": "Riccardo Ceccaroni <riccardo.ceccaroni.95@gmail.com>"
+    }
+  }
+}
