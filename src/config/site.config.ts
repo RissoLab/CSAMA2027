@@ -5,24 +5,18 @@ export const siteConfig: SiteConfig = {
   title: "CSAMA 2027 - Biological Data Science",
   description:
     "The one-week intensive summer school Biological Data Science teaches advanced computational analyses of modern molecular data types in biology and biomedicine, including single cell and spatial omics.",
-  origin: "https://mdx4.rdsx.dev",
+  origin: "https://csama2027.bioconductor.eu",
   keywords: [
-    "Next.js 15",
-    "MDX",
-    "Velite",
-    "Shadcn UI",
-    "Documentation",
-    "Blog",
-    "TypeScript",
-    "Tailwind CSS",
-    "Tailwind CSS V4",
-    "Content Management"
+    "CSAMA 2027",
+    "summer school",
+    "biological data science",
+    "single-cell",
+    "spatial omics",
+    "Bioconductor",
+    "University of Padova"
   ],
-  og: "https://mdx4.rdsx.dev/og.png",
-  creator: {
-    name: "rds_agi",
-    url: "https://rdsx.dev",
-  },
+  // Resolved against `origin` via metadataBase (see app/layout.tsx)
+  og: "/og.png",
   sidebar: {
     // Master switch for the left sidebar (docs + conference sections).
     // It is only rendered on sections that have subpages to show.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://csama2027.bioconductor.eu/sitemap.xml

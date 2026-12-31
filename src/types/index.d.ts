@@ -7,10 +7,6 @@ export type SiteConfig = {
   origin: string;
   og: string;
   keywords: string[];
-  creator: {
-    name: string;
-    url: string;
-  }
   sidebar: {
     /**
      * Master switch for the left sidebar.

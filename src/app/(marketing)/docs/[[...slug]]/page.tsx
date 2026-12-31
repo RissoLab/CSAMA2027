@@ -63,7 +63,6 @@ export async function generateMetadata({
       title: doc.title,
       description: doc.description,
       images: [siteConfig.og],
-      creator: "@rds_agi",
     },
   };
 }
