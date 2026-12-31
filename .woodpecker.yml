@@ -47,5 +47,5 @@ steps:
 # Only on pushes to main: the deploy pushes to gh-pages, so this workflow must
 # not trigger on that branch (it would loop forever).
 when:
-  - event: [manual]
+  - event: [push, manual]
     branch: main
