@@ -18,7 +18,6 @@ steps:
     pull: true
     environment:
       NEXT_EXPORT: "1"
-      REPO_FULL_NAME: "RissoLab/CSAMA2027"
       GITHUB_TOKEN:
         from_secret: github_pat
     commands:
@@ -42,8 +41,8 @@ steps:
         find . -name ".DS_Store" -delete
         git add -A
         git commit -q -m "Deploy gh-pages $(date -u +%Y-%m-%dT%H:%M:%SZ) - $CI_COMMIT_SHA"
-        git push -q -f "https://x-access-token:$$GITHUB_TOKEN@github.com/${REPO_FULL_NAME}.git" gh-pages
-        echo "Published out/ -> ${REPO_FULL_NAME}@gh-pages"
+        git push -q -f "https://x-access-token:$$GITHUB_TOKEN@github.com/$$CI_REPO.git" gh-pages
+        echo "Published out/ -> $$CI_REPO@gh-pages"
 
 # Only on pushes to main: the deploy pushes to gh-pages, so this workflow must
 # not trigger on that branch (it would loop forever).
