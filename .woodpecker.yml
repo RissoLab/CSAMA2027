@@ -2,30 +2,23 @@
 # Woodpecker (v3 syntax) — CSAMA 2027
 #
 # Builds the site as a static export and publishes it to the `gh-site` branch.
-# The image below is the build/deploy runtime (see Dockerfile: Node 22 + git,
-# nothing repo-specific — the repo is cloned fresh into the workspace on
-# every run). Build & push it once to your registry:
+# The image below is the build/deploy runtime: Node 22 + git and the site's
+# npm dependencies, baked at image build time (see Dockerfile). Build & push
+# it once to your registry — and again whenever package.json /
+# package-lock.json change (the pipeline fails loudly on a stale image):
 #
 #   docker build -t <registry>/csama2027:latest .
 #   docker push  <registry>/csama2027:latest
 #
 # One-time setup in Woodpecker (repo settings):
-#   1. Add the secret GITHUB_TOKEN: a GitHub PAT with write access to this
-#      repo (classic "repo" scope, or fine-grained "Contents: read & write").
-#   2. Enable "Trusted": required by the npm-cache volume below. If you don't
-#      want trusted mode, remove the `volumes:` block (npm ci will then
-#      download the dependencies on every run — slower, same result).
+#   Add the secret GITHUB_TOKEN: a GitHub PAT with write access to this
+#   repo (classic "repo" scope, or fine-grained "Contents: read & write").
 # ---------------------------------------------------------------------------
 
 steps:
   - name: build-and-deploy
     # TODO: your registry
     image: ghcr.io/risso-lab/csama2027:latest
-    # npm download cache, persisted between runs on the same agent: the first
-    # run downloads the tarballs, later runs (unchanged package-lock.json)
-    # only unpack them locally, so `npm ci` stays fast without network.
-    volumes:
-      - npm-cache:/root/.npm
     environment:
       NEXT_EXPORT: "1"
       # TODO: owner/repo of this GitHub repository
@@ -33,7 +26,14 @@ steps:
       GITHUB_TOKEN:
         from_secret: GITHUB_TOKEN
     commands:
-      - npm ci
+      # Dependencies are baked into the image (/deps/node_modules): refuse to
+      # build if the lockfile changed since the image was built, then link the
+      # preinstalled tree into the workspace.
+      - |
+        set -eu
+        [ "$(sha256sum package-lock.json | cut -d' ' -f1)" = "$(cat /deps/lockfile.sha256)" ] \
+          || { echo "ERROR: package-lock.json changed since the image was built — rebuild and push it"; exit 1; }
+        ln -s /deps/node_modules node_modules
       - npm run build
       # Publish out/ to the gh-site branch (fresh history, force push)
       - |

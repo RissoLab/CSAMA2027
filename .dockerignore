@@ -1,0 +1,7 @@
+# Keep the build context small: the Dockerfile only needs the lockfiles,
+# but docker still ships the whole context to the daemon.
+node_modules
+.next
+out
+.git
+.DS_Store
