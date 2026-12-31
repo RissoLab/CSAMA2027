@@ -1,0 +1,19 @@
+  CCCCC   SSSSS    AAAAA   M     M   AAAAA
+ C       S        A     A  MM   MM  A     A
+ C        SSSSS   AAAAAAA  M M M M  AAAAAAA
+ C             S  A     A  M  M  M  A     A
+  CCCCC   SSSSS   A     A  M     M  A     A
+
+
+ 22222    00000    22222   7777777
+     2   0     0       2        7
+ 22222   0     0   22222       7
+ 2       0     0   2          7
+ 22222    00000    22222     7
+
+
+ # The humans behind CSAMA 2027 website:
+
+- Riccardo Ceccaroni
+  riccardo.ceccaroni@unipd.it
+  Padova (Italy)
