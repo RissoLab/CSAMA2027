@@ -17,13 +17,17 @@ function findPage(slug: string[] | undefined) {
 }
 
 export function generateStaticParams() {
-  return pages
+  const slugs = pages
     .filter(
       (p) =>
         p.published &&
         (p.slug === SECTION || p.slug.startsWith(`${SECTION}/`))
     )
-    .map((p) => ({ slug: p.slug.split("/").slice(1) }));
+    .map((p) => p.slug.split("/").slice(1));
+  // `output: export` requires at least one static path per dynamic route:
+  // when no page of the section is published yet, still export the section
+  // index (it renders the site 404 page).
+  return slugs.length > 0 ? slugs.map((slug) => ({ slug })) : [{ slug: [] }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

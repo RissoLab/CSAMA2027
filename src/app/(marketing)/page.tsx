@@ -58,26 +58,36 @@ const FACULTY = [
   },
 ];
 
+// `logoDark` (optional): transparent variant recolored for the dark theme
+// (the light/dark swap happens in the Collaborators section below).
 const COLLABORATORS = [
   {
     name: "Bioconductor",
     url: "https://bioconductor.org/",
-    logo: "/images/bioconductor_logo_cmyk.webp",
+    logo: "/images/bioconductor_logo.webp",
+    // Dark variant: only the near-black wordmark is white, the teal/green
+    // artwork is untouched (same canvas size -> no layout shift on toggle).
+    logoDark: "/images/bioconductor_logo_dark.webp",
   },
   {
     name: "Department of Statistical Sciences, University of Padova",
     url: "https://www.stat.unipd.it/en",
     logo: "/images/stat_unipd_logo.webp",
+    logoDark: "/images/stat_unipd_logo_dark.webp",
   },
   {
     name: "University of Padova",
     url: "https://www.unipd.it/en",
     logo: "/images/UNIPD_logo.webp",
+    logoDark: "/images/UNIPD_logo_dark.webp",
   },
   {
     name: "EMBL",
     url: "https://www.embl.org/",
     logo: "/images/EMBL_logo.webp",
+    // Dark variant: only the black wordmark (default SVG fill) is white,
+    // green/red dots untouched (same canvas size -> no layout shift).
+    logoDark: "/images/EMBL_logo_dark.webp",
   },
 ];
 
@@ -204,8 +214,16 @@ export default function Home() {
                 <img
                   src={c.logo}
                   alt={c.name}
-                  className="h-10 sm:h-12 w-auto"
+                  className="h-10 sm:h-12 w-auto dark:hidden"
                 />
+                {c.logoDark && (
+                  <img
+                    src={c.logoDark}
+                    alt=""
+                    aria-hidden
+                    className="hidden h-10 sm:h-12 w-auto dark:block"
+                  />
+                )}
               </a>
             ))}
           </div>

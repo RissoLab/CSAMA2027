@@ -68,14 +68,14 @@ export async function generateMetadata({
   };
 }
 
-export async function generateStaticParams(): Promise<
-  { slug: string[] }[]
-> {
-  return docs
+export function generateStaticParams() {
+  const slugs = docs
     .filter((doc) => doc.published)
-    .map((doc) => ({
-      slug: doc.slugAsParams.split("/"),
-    }));
+    .map((doc) => doc.slugAsParams.split("/"));
+  // `output: export` requires at least one static path per dynamic route:
+  // when no doc is published yet, still export the section index (it
+  // renders the site 404 page).
+  return slugs.length > 0 ? slugs.map((slug) => ({ slug })) : [{ slug: [] }];
 }
 
 export default async function DocPage({ params }: { params: Promise<DocPageProps> }) {

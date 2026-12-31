@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# Woodpecker (v3 syntax) — CSAMA 2027
+#
+# Builds the site as a static export and publishes it to the `gh-site` branch.
+# The image below is the build/deploy runtime (see Dockerfile: Node 22 + git,
+# nothing repo-specific — the repo is cloned fresh into the workspace on
+# every run). Build & push it once to your registry:
+#
+#   docker build -t <registry>/csama2027:latest .
+#   docker push  <registry>/csama2027:latest
+#
+# One-time setup in Woodpecker (repo settings):
+#   1. Add the secret GITHUB_TOKEN: a GitHub PAT with write access to this
+#      repo (classic "repo" scope, or fine-grained "Contents: read & write").
+#   2. Enable "Trusted": required by the npm-cache volume below. If you don't
+#      want trusted mode, remove the `volumes:` block (npm ci will then
+#      download the dependencies on every run — slower, same result).
+# ---------------------------------------------------------------------------
+
+steps:
+  - name: build-and-deploy
+    # TODO: your registry
+    image: ghcr.io/risso-lab/csama2027:latest
+    # npm download cache, persisted between runs on the same agent: the first
+    # run downloads the tarballs, later runs (unchanged package-lock.json)
+    # only unpack them locally, so `npm ci` stays fast without network.
+    volumes:
+      - npm-cache:/root/.npm
+    environment:
+      NEXT_EXPORT: "1"
+      # TODO: owner/repo of this GitHub repository
+      REPO_FULL_NAME: "RissoLab/CSAMA2027"
+      GITHUB_TOKEN:
+        from_secret: GITHUB_TOKEN
+    commands:
+      - npm ci
+      - npm run build
+      # Publish out/ to the gh-site branch (fresh history, force push)
+      - |
+        set -eu
+        cd "$(mktemp -d)"
+        git init -q -b gh-site
+        git config user.name "Woodpecker CI"
+        git config user.email "woodpecker@csama2027"
+        cp -R "$CI_WORKSPACE/out/." .
+        # next export copies the whole public/ directory: drop Finder junk
+        find . -name ".DS_Store" -delete
+        git add -A
+        git commit -q -m "Deploy gh-site $(date -u +%Y-%m-%dT%H:%M:%SZ) - $CI_COMMIT_SHA"
+        # $$ is escaped so the shell (not the config pre-processor) expands
+        # the token at runtime: it never appears in the command text/logs.
+        git push -q -f "https://x-access-token:$$GITHUB_TOKEN@github.com/${REPO_FULL_NAME}.git" gh-site
+        echo "Published out/ -> ${REPO_FULL_NAME}@gh-site"
+
+# Only on pushes to main: the deploy pushes to gh-site, so this workflow must
+# not trigger on that branch (it would loop forever).
+when:
+  - event: push
+    branch: main

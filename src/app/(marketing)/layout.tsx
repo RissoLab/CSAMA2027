@@ -12,8 +12,10 @@ export default function MarketingLayout({
     <SidebarProvider className="flex flex-col">
       <Navbar />
       {/* The 256px sidebar reservation (--sidebar-width) is applied per
-          section in their layout.tsx (on <main>), not here: the home page
-          is fully centered on the whole width and must not be offset. */}
+          section in their layout.tsx (on <main>, from xl up — the same
+          breakpoint where the right "On this page" menu appears), not
+          here: the home page is fully centered on the whole width and
+          must not be offset. */}
       <div className="flex flex-1 min-h-0">{children}</div>
       <footer className="border-t">
         <div className="mx-auto max-w-7xl px-4 py-6 text-xs leading-relaxed text-muted-foreground">
