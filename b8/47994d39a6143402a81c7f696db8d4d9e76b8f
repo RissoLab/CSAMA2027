@@ -1,0 +1,23 @@
+Dockerfile
+  s_82eb4b3f1acc60::t_06821c8350d3df 9-13,17-20,25,28-37
+.dockerignore
+  s_82eb4b3f1acc60::t_6ecd81ae67588d 1-7
+.woodpecker.yml
+  s_82eb4b3f1acc60::t_a1a3ff1cc03155 5-8,14-15,29-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b847994d39a6143402a81c7f696db8d4d9e76b8f",
+  "prompts": {},
+  "sessions": {
+    "s_82eb4b3f1acc60": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7653e741ffegsA6ABwIlmMEmA",
+        "model": "nw-full"
+      },
+      "human_author": "Riccardo Ceccaroni <riccardo.ceccaroni.95@gmail.com>"
+    }
+  }
+}
